@@ -1,0 +1,27 @@
+{
+  "authority": "catalog_only_no_execution_grant",
+  "entries": [
+    {
+      "content_sha256": "sha256:dbcb009afadbabeac9555899681efb7ccf6e11ffddedbfa1d4754518e1dfb8ad",
+      "effects": [
+        "read"
+      ],
+      "id": "keys",
+      "kind": "package",
+      "name": "shared-keys",
+      "source_id": "EXTRACTION_PACKAGES",
+      "source_kind": "soa-service",
+      "source_path": "examples/extraction/catalog.json",
+      "uri": "soa-service://keys"
+    }
+  ],
+  "entry_count": 1,
+  "generated_by": "wellmanifest-registry/0.1.0",
+  "grants_execution_authority": false,
+  "projection_id": "PACKAGES_V1",
+  "schema": "wellmanifest.registry/projection/v1",
+  "source_dsl": "examples/extraction/catalog.registry.policy",
+  "spec_sha256": "sha256:22bea1c0929b1c898ffe55cf5dd85a6f989b86932d506cb1cd16408ea2d43b94",
+  "target_schema": "wellmanifest.scope/service-catalog/v1",
+  "ttl": null
+}

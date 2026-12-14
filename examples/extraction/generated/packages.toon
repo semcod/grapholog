@@ -1,0 +1,3 @@
+# wellmanifest.registry/toon@1 projection=PACKAGES_V1 schema=wellmanifest.scope/service-catalog/v1
+entries[1]{id,uri,source_kind,effects}:
+  keys,soa-service://keys,soa-service,read

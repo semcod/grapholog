@@ -1,0 +1,31 @@
+DOCUMENT GRAPHOLOG_EXTRACTION_CATALOG
+VERSION 1
+LANGUAGE EN
+MODE STRICT
+PURPOSE "Declarative Policy DSL v1.1 registry rules for semcod/grapholog extraction catalog"
+POLICY "wellmanifest.registry/policy/v1"
+
+SOURCE EXTRACTION_PACKAGES
+  KIND = "soa-service"
+  ADAPTER = "json-entries@v1"
+  COLLECTION_KEY = "packages"
+  ROOTS = ["examples/extraction/catalog.json"]
+  SYMLINKS = "forbid"
+  PIN_MODE = "content-sha256"
+END
+
+PROJECTION PACKAGES_V1
+  SCHEMA = "wellmanifest.scope/service-catalog/v1"
+  FORMAT = "repo-json@1"
+  OUTPUT = "examples/extraction/generated/packages.projection.json"
+  ALSO_EMIT = ["toon@1"]
+  SORT_BY = ["id"]
+END
+
+RULE REG-SEC-001 TYPE FORBIDDEN
+WHEN ENTRY.HAS_SECRET_LITERAL = TRUE OR ENTRY.IS_SYMLINK = TRUE
+FORBID INCLUDE
+
+RULE REG-PKG-001 TYPE REQUIRED
+WHEN ENTRY.ID != "" AND ENTRY.LANGUAGE != ""
+DO INCLUDE TARGET = PACKAGES_V1
