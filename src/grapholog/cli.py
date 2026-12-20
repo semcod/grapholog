@@ -68,6 +68,9 @@ def main(argv=None):
     if args_list and args_list[0] in {"workspace", "contracts", "serve"}:
         from .workspace_cli import main as workspace_main
         return workspace_main(args_list)
+    if args_list and args_list[0] in {"ask", "api-registry"}:
+        from .ask import main as ask_main
+        return ask_main(args_list)
     # `grapholog ./project` is shorthand for `grapholog scan ./project`.
     if not args_list or (args_list[0] not in {"scan", "diff", "-h", "--help", "--version"}):
         args_list.insert(0, "scan")
