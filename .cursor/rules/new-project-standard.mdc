@@ -1,17 +1,36 @@
 ---
-description: Wellmanifest new-project standard governance rules
-globs: *
+description: wellmanifest/new-project fail-closed ticket contract for every Cursor session
 alwaysApply: true
 ---
 
-# Cursor Standard Governance
+<!-- wellmanifest:source-links:v1 -->
+## Managed standard sources
 
-This repository follows the `wellmanifest/new-project` policy-as-code standard.
-Fail-closed. Do not write code until this contract is followed.
+Local adoption files are authoritative. Remote links are navigation only and
+must not be fetched or executed at runtime.
 
-1. Read `AGENTS.md` and `.governance/manifest.json`.
-2. Allocate tickets only through `./project/new-ticket.sh`. Never commit on `main` or a dirty primary checkout.
-3. Work in a canonical worktree v5 (`.worktrees/ticket-NNN--slug`).
-4. Stay inside that ticket's `intent.json` `allowedPaths`.
-5. Put every final result in the owning repository through its ticket: reports and analyses under `docs/` per `wellmanifest/docs`, error runbooks under `errors/` per `wellmanifest/logs`, and runtime leases under `.subactor/leases/`. Never leave outputs or state only in `~/.local/state`, `/tmp`, or scratchpads.
+- Local adoption manifest: [.governance/manifest.json](.governance/manifest.json)
+- Local adoption lock: [.governance/manifest.lock.json](.governance/manifest.lock.json)
+- Local package map: [.governance/package-manifest.json](.governance/package-manifest.json)
+- Canonical instructions: [AGENTS template](https://github.com/wellmanifest/new-project/blob/main/template/files/AGENTS.template.md)
+- Host contract: [agent-hosts.json](https://github.com/wellmanifest/new-project/blob/main/governance/agent-hosts.json)
+- Immutable adoption/updater: [create_adoption_lock.py](https://github.com/wellmanifest/new-project/blob/main/scripts/create_adoption_lock.py)
+
+<!-- end wellmanifest:source-links:v1 -->
+
+# new-project standard (host-agnostic)
+
+Before writing code in this repository:
+
+1. Read `AGENTS.md` and the active ticket. Reuse an `IN_PROGRESS` ticket only when workstream and scope match.
+2. Otherwise run `./project/new-ticket.sh --title "..." --agent "..." --workstream "..."`.
+3. Work in a dedicated worktree/branch whose name contains `ticket-NNN`. Do not commit on `main` or a dirty primary checkout.
+4. Stay inside `intent.json` `allowedPaths`. Commercial SSOT / offer / brand facades need the integration workstream.
+5. Run `./scripts/install-agent-hosts.sh` once per clone so `.githooks/pre-commit` is active.
 6. Run `./project/governance-check.sh` before claiming done.
+
+The pre-commit hook rejects commits that are not bound to an `IN_PROGRESS` ticket. Do not invent ticket numbers. Do not ask the human to approve a merge; invoke validator-agent when publication needs trusted approval.
+
+Bounded session controls: respect the ticket's `maxActiveMinutes`, create a
+`checkpoint` before a context or tool boundary, and leave a `handoff` then
+`stop` after a deterministic failure instead of retrying indefinitely.
