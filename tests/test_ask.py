@@ -1,4 +1,3 @@
-import importlib.util
 import json
 import shlex
 from pathlib import Path
@@ -163,7 +162,6 @@ def test_cli_rejects_write_flags_and_serves_registry(capsys):
     assert all(ep["readOnly"] and ep["effects"] == ["read"] for ep in reg["endpoints"])
 
 
-@pytest.mark.skipif(not importlib.util.find_spec("planfile"), reason="install grapholog[tickets]")
 def test_e2e_direct_cli_parity_and_no_writes(tmp_path, capsys, monkeypatch):
     for name in ("alpha", "beta"):
         proj = tmp_path / name
