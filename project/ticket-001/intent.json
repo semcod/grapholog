@@ -1,0 +1,115 @@
+{
+  "allowedPaths": [
+    "project/ticket-001/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    ".governance/**",
+    ".gitattributes",
+    ".gitignore",
+    "project.bat",
+    "project.sh",
+    "pyproject.toml"
+  ],
+  "classification": {
+    "kind": "FEATURE",
+    "origin": "requested",
+    "priority": "P2"
+  },
+  "conflictsWith": [],
+  "delivery": {
+    "acceptedBaseSha": "604d5f38c88fcdae09b9aded255bebc687079d27",
+    "architecture": {
+      "components": [
+        {
+          "name": "native-governance",
+          "paths": [
+            ".governance/**",
+            ".gitattributes",
+            ".gitignore",
+            "project.sh",
+            "project.bat",
+            "project/TICKETS.md",
+            "TODO.md",
+            "pyproject.toml"
+          ]
+        }
+      ],
+      "dataChanges": [],
+      "decision": "Use the published immutable native adopter, preserving product files and exact seed prerequisites.",
+      "interfaceChanges": [],
+      "responsibilityChanges": false,
+      "rollback": "Revert the independently reviewed atomic adoption through the owning controller.",
+      "status": "accepted",
+      "ui": {
+        "evidence": [],
+        "impact": "none",
+        "states": []
+      }
+    },
+    "budgets": {
+      "maxAffectedComponents": 1,
+      "maxImplementationFiles": 9,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "complexity": "M",
+    "estimatedMinutes": 40,
+    "nonGoals": [
+      "Grapholog functional changes and publication of packages."
+    ],
+    "outcome": "Install the reviewed complete published native governance scaffold so Grapholog can allocate and validate the NL-API consumer work.",
+    "runtimeDependencies": [],
+    "standardAdoption": {
+      "fromRevision": null,
+      "managedTargetTakeovers": [
+        {
+          "baseDigest": "18733752e427cd588a7967a85c5d803fcb8ac28d344da00f0e61f96cb5a7068a",
+          "path": ".aider.conf.yml"
+        },
+        {
+          "baseDigest": "1de19cab840a6f958ee99d4b03cbeaf50080a5cea15c79d2b230f78a08da3049",
+          "path": ".cursor/rules/new-project-standard.mdc"
+        },
+        {
+          "baseDigest": "1d56d987a0b0bfd3e965545002fc36a90ace1ad3a10e8487073995b83daf56cd",
+          "path": ".github/copilot-instructions.md"
+        },
+        {
+          "baseDigest": "09a0c6b568103eabb07acb865ec999d791966000f73b1697d22e4291017de60c",
+          "path": "AGENTS.md"
+        },
+        {
+          "baseDigest": "8bccc8d887898d5d8b53b4b42570cf9b8dc26366723199aa1698a45ea1c2eb4b",
+          "path": "CLAUDE.md"
+        },
+        {
+          "baseDigest": "bdbf6178c27da3f80ec6e280e3a767bc934b50bdf11e864cdcb62db29b2e2c14",
+          "path": "GEMINI.md"
+        }
+      ],
+      "sourceRepository": "wellmanifest/new-project",
+      "toRevision": "979fd2f77478cdd85b0880671ec61baba47de52f"
+    },
+    "targetBranch": "main",
+    "validation": [
+      {
+        "commands": [
+          "./project/governance-check.sh",
+          "wellman check"
+        ],
+        "criterion": "AC-01",
+        "evidence": "Published adoption files and lock, exact bootstrap receipt and protected verification."
+      }
+    ]
+  },
+  "dependsOn": [],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "integrationTicket": null,
+  "schema": "new-project.intent/v3",
+  "stacks": [],
+  "summary": "Adopt native governance for Grapholog ApiFit delivery",
+  "ticket": "ticket-001",
+  "workstream": "governance"
+}

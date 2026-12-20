@@ -52,7 +52,7 @@
         },
         {
           "id": "wellmanifest/worktrees",
-          "minimumLevel": "S3"
+          "minimumLevel": "S2"
         },
         {
           "id": "wellmanifest/merge",
@@ -67,12 +67,8 @@
           "minimumLevel": "S3"
         },
         {
-          "id": "wellmanifest/logs",
-          "minimumLevel": "S3"
-        },
-        {
           "id": "wellmanifest/docs",
-          "minimumLevel": "S3"
+          "minimumLevel": "S2"
         }
       ]
     },
@@ -83,10 +79,6 @@
       "requirements": [
         {
           "id": "wellmanifest/dsl",
-          "minimumLevel": "S4"
-        },
-        {
-          "id": "wellmanifest/code-dsl",
           "minimumLevel": "S4"
         }
       ]
@@ -116,24 +108,12 @@
       ],
       "requirements": [
         {
-          "id": "wellmanifest/agent",
-          "minimumLevel": "S4"
-        },
-        {
           "id": "wellmanifest/repair-lifecycle",
           "minimumLevel": "S5"
         },
         {
           "id": "wellmanifest/validation-attestation",
           "minimumLevel": "S5"
-        },
-        {
-          "id": "wellmanifest/skills",
-          "minimumLevel": "S4"
-        },
-        {
-          "id": "wellmanifest/llm",
-          "minimumLevel": "S4"
         },
         {
           "id": "wellmanifest/session-recovery",
@@ -182,123 +162,6 @@
   },
   "packs": [
     {
-      "id": "wellmanifest/nohardcode",
-      "owns": [
-        "configuration audit"
-      ],
-      "excludes": [
-        "execution authority",
-        "verified runtime conformance"
-      ]
-    },
-    {
-      "id": "wellmanifest/taskand",
-      "owns": [
-        "capsule contracts"
-      ],
-      "excludes": [
-        "execution authority",
-        "verified runtime conformance"
-      ],
-      "requires": [
-        "wellmanifest/uriprocess"
-      ]
-    },
-    {
-      "id": "wellmanifest/uriprocess",
-      "owns": [
-        "package manufacture"
-      ],
-      "excludes": [
-        "execution authority",
-        "verified runtime conformance"
-      ]
-    },
-    {
-      "id": "wellmanifest/ssot",
-      "owns": [
-        "SSOT decision documents"
-      ],
-      "excludes": [
-        "execution authority",
-        "code edits or merges",
-        "verified runtime conformance"
-      ],
-      "requires": [
-        "wellmanifest/dsl"
-      ]
-    },
-    {
-      "id": "wellmanifest/project-ssot",
-      "owns": [
-        "cross-project SSoT projection",
-        "multi-repo artifact synchronization"
-      ],
-      "requires": [
-        "wellmanifest/dsl",
-        "wellmanifest/ssot"
-      ]
-    },
-    {
-      "id": "wellmanifest/semver",
-      "owns": [
-        "release version contracts"
-      ],
-      "excludes": [
-        "execution authority",
-        "flashing or deployment",
-        "verified runtime conformance"
-      ]
-    },
-    {
-      "id": "wellmanifest/nl-uri-dsl-llm",
-      "owns": [
-        "NL to URI contracts"
-      ],
-      "excludes": [
-        "execution authority",
-        "verified runtime conformance"
-      ],
-      "requires": [
-        "wellmanifest/dsl",
-        "wellmanifest/llm",
-        "wellmanifest/uriprocess"
-      ]
-    },
-    {
-      "id": "wellmanifest/reuse",
-      "owns": [
-        "code discovery",
-        "AST clone detection",
-        "reuse orchestration",
-        "modular extraction",
-        "intent dispatching",
-        "declarative decision routing",
-        "prioritized dependency chains",
-        "streaming module pipelines"
-      ],
-      "requires": [
-        "wellmanifest/modularity",
-        "wellmanifest/priority"
-      ]
-    },
-    {
-      "id": "wellmanifest/modularity",
-      "owns": [
-        "module boundary contracts",
-        "acyclic module dependency DAG",
-        "explicit symbol exports"
-      ]
-    },
-    {
-      "id": "wellmanifest/priority",
-      "owns": [
-        "priority tier ranking",
-        "signal-driven weight revision",
-        "priority ranking receipts"
-      ]
-    },
-    {
       "id": "wellmanifest/new-project",
       "owns": [
         "repository bootstrap",
@@ -313,10 +176,6 @@
         "branch and ref lifecycle",
         "pull-request lifecycle",
         "remote hygiene"
-      ],
-      "requires": [
-        "wellmanifest/new-project",
-        "wellmanifest/lifecycle"
       ]
     },
     {
@@ -326,9 +185,6 @@
         "worktree naming",
         "lease path identity",
         "local checkout audit handoff"
-      ],
-      "requires": [
-        "wellmanifest/new-project"
       ]
     },
     {
@@ -340,10 +196,6 @@
       "excludes": [
         "merge execution",
         "deletion"
-      ],
-      "requires": [
-        "wellmanifest/new-project",
-        "wellmanifest/git-lifecycle"
       ]
     },
     {
@@ -351,21 +203,13 @@
       "owns": [
         "trusted exact-head evidence",
         "attestation validation"
-      ],
-      "requires": [
-        "wellmanifest/new-project"
       ]
     },
     {
       "id": "wellmanifest/ticket-lifecycle",
       "owns": [
         "ticket state semantics",
-        "ticket transition semantics",
-        "ticket execution lease"
-      ],
-      "requires": [
-        "wellmanifest/new-project",
-        "wellmanifest/lifecycle"
+        "ticket transition semantics"
       ]
     },
     {
@@ -373,9 +217,6 @@
       "owns": [
         "authority lease semantics",
         "fencing and expiry semantics"
-      ],
-      "requires": [
-        "wellmanifest/lifecycle"
       ]
     },
     {
@@ -396,6 +237,14 @@
       ]
     },
     {
+      "id": "wellmanifest/docs",
+      "owns": [
+        "documentation ownership",
+        "canonical document paths",
+        "documentation gate"
+      ]
+    },
+    {
       "id": "wellmanifest/poa",
       "owns": [
         "plan of action contract"
@@ -412,19 +261,6 @@
       "owns": [
         "code-level semantic query contract",
         "AST diagnostics model"
-      ],
-      "requires": [
-        "wellmanifest/dsl"
-      ]
-    },
-    {
-      "id": "wellmanifest/env-dsl",
-      "owns": [
-        "environment contract DSL",
-        "secret/env separation"
-      ],
-      "requires": [
-        "wellmanifest/dsl"
       ]
     },
     {
@@ -432,32 +268,12 @@
       "owns": [
         "tripartite natural-language, canonical DSL, and adaptive LLM contract",
         "universal MCP/CLI parity"
-      ],
-      "requires": [
-        "wellmanifest/dsl",
-        "wellmanifest/llm"
-      ]
-    },
-    {
-      "id": "wellmanifest/nl-api-llm",
-      "owns": [
-        "tripartite NL-API-LLM architecture",
-        "universal API registry",
-        "dynamic frontend menu tree",
-        "multi-protocol dispatch"
-      ],
-      "requires": [
-        "wellmanifest/dsl",
-        "wellmanifest/llm"
       ]
     },
     {
       "id": "wellmanifest/repair-lifecycle",
       "owns": [
         "repair and remediation lifecycle"
-      ],
-      "requires": [
-        "wellmanifest/lifecycle"
       ]
     },
     {
@@ -465,104 +281,6 @@
       "owns": [
         "deployment contract",
         "deployment verification"
-      ]
-    },
-    {
-      "id": "wellmanifest/agent",
-      "owns": [
-        "agent contract",
-        "agent host governance",
-        "participant guidelines"
-      ],
-      "requires": [
-        "wellmanifest/new-project"
-      ]
-    },
-    {
-      "id": "wellmanifest/docs",
-      "owns": [
-        "documentation readiness",
-        "docs gate"
-      ]
-    },
-    {
-      "id": "wellmanifest/report",
-      "owns": [
-        "reproducible report receipts",
-        "report verification"
-      ],
-      "requires": [
-        "wellmanifest/docs"
-      ]
-    },
-    {
-      "id": "wellmanifest/policy-dsl",
-      "owns": [
-        "policy DSL spec",
-        "policy enforcement"
-      ],
-      "requires": [
-        "wellmanifest/dsl"
-      ]
-    },
-    {
-      "id": "wellmanifest/skills",
-      "owns": [
-        "skill execution",
-        "tool interfaces"
-      ]
-    },
-    {
-      "id": "wellmanifest/account-runtime",
-      "owns": [
-        "service access",
-        "account runtime"
-      ]
-    },
-    {
-      "id": "wellmanifest/saas-lifecycle",
-      "owns": [
-        "saas adapter profile",
-        "saas lifecycle"
-      ],
-      "requires": [
-        "wellmanifest/lifecycle"
-      ]
-    },
-    {
-      "id": "wellmanifest/twin-lifecycle",
-      "owns": [
-        "twin lifecycle"
-      ],
-      "requires": [
-        "wellmanifest/lifecycle"
-      ]
-    },
-    {
-      "id": "wellmanifest/anonym",
-      "owns": [
-        "data anonymization",
-        "privacy boundaries"
-      ]
-    },
-    {
-      "id": "wellmanifest/legal-lifecycle",
-      "owns": [
-        "license compliance",
-        "contributor agreements"
-      ],
-      "requires": [
-        "wellmanifest/lifecycle"
-      ]
-    },
-    {
-      "id": "wellmanifest/product-lifecycle",
-      "owns": [
-        "product maturity stages",
-        "release gates"
-      ],
-      "requires": [
-        "wellmanifest/lifecycle"
       ]
     },
     {
@@ -576,222 +294,13 @@
       ]
     },
     {
-      "id": "wellmanifest/lifecycle",
+      "id": "wellmanifest/semver",
       "owns": [
-        "lifecycle meta-DSL",
-        "lifecycle graph invariants",
-        "lifecycle compaction audit"
-      ]
-    },
-    {
-      "id": "wellmanifest/mcp",
-      "owns": [
-        "MCP operation registry",
-        "MCP URI reuse contract",
-        "MCP task receipt replay"
-      ]
-    },
-    {
-      "id": "wellmanifest/dockuri",
-      "owns": [
-        "DockURI process registry",
-        "MCP URI process dispatch",
-        "universal process conformation"
-      ],
-      "requires": [
-        "wellmanifest/uriprocess",
-        "wellmanifest/mcp"
-      ]
-    },
-    {
-      "id": "wellmanifest/hostguard",
-      "owns": [
-        "host resource probe",
-        "storage floor resilience",
-        "host remediation receipts"
-      ]
-    },
-    {
-      "id": "wellmanifest/flowguard",
-      "owns": [
-        "adaptive concurrency governance",
-        "DAG flow scheduling",
-        "HoL decongestion quarantine"
-      ]
-    },
-    {
-      "id": "wellmanifest/status",
-      "owns": [
-        "status signal taxonomy",
-        "live status telemetry"
-      ]
-    },
-    {
-      "id": "wellmanifest/performance",
-      "owns": [
-        "performance budget contracts",
-        "benchmark regression gates"
-      ]
-    },
-    {
-      "id": "wellmanifest/data-plane",
-      "owns": [
-        "event store schema",
-        "CQRS read-model indexes",
-        "atomic checkpointing"
-      ],
-      "excludes": [
-        "execution authority"
-      ]
-    },
-    {
-      "id": "wellmanifest/python",
-      "owns": [
-        "Python distribution integrity",
-        "wheel byte parity",
-        "version probe contract"
-      ],
-      "excludes": [
-        "execution authority",
-        "verified runtime conformance"
-      ]
-    },
-    {
-      "id": "wellmanifest/nolimits",
-      "owns": [
-        "host execution limit taxonomy",
-        "limit remediation tool bindings",
-        "planfile stall recovery protocol"
-      ],
-      "excludes": [
-        "execution authority",
-        "verified runtime conformance"
-      ]
-    },
-    {
-      "id": "wellmanifest/auth-lifecycle",
-      "owns": [
-        "authentication binding profiles",
-        "identity federation contracts"
-      ],
-      "excludes": [
-        "execution authority",
-        "verified runtime conformance"
-      ]
-    },
-    {
-      "id": "wellmanifest/secrets",
-      "owns": [
-        "encrypted credential envelopes",
-        "vault manifest contracts",
-        "bounded secret leases"
-      ],
-      "excludes": [
-        "execution authority",
-        "verified runtime conformance"
-      ]
-    },
-    {
-      "id": "wellmanifest/clonerd",
-      "owns": [
-        "clonerd environment profiles",
-        "clonerd source lock contracts"
-      ],
-      "excludes": [
-        "execution authority",
-        "verified runtime conformance"
-      ]
-    },
-    {
-      "id": "wellmanifest/llm-account-tool",
-      "owns": [
-        "LLM account profile synthesis",
-        "isolated provider session bindings"
-      ],
-      "excludes": [
-        "execution authority",
-        "verified runtime conformance"
-      ]
-    },
-    {
-      "id": "wellmanifest/gui",
-      "owns": [
-        "declarative GUI view schemas",
-        "TUI/GUI parity contracts",
-        "panel layout and URL state rules"
-      ],
-      "excludes": [
-        "execution authority",
-        "verified runtime conformance"
-      ]
-    },
-    {
-      "id": "wellmanifest/brand",
-      "owns": [
-        "adopted brand token facades",
-        "WCAG AA contrast validation"
-      ],
-      "excludes": [
-        "execution authority",
-        "verified runtime conformance"
-      ]
-    },
-    {
-      "id": "wellmanifest/dependency-updates",
-      "owns": [
-        "dependency update plans",
-        "dependency freshness audits",
-        "governed upgrade proposals"
-      ],
-      "excludes": [
-        "execution authority",
-        "unverified auto-merge",
-        "verified runtime conformance"
-      ]
-    },
-    {
-      "id": "wellmanifest/sorust",
-      "owns": [
-        "dual-artifact compiled python and rust cdylib packaging",
-        "C ABI v1 artifact verification"
-      ],
-      "excludes": [
-        "execution authority",
-        "publisher trust signing",
-        "verified runtime conformance"
-      ]
-    },
-    {
-      "id": "wellmanifest/scope",
-      "owns": [
-        "canonical scope URI bindings",
-        "derived service scope separation"
-      ],
-      "excludes": [
-        "execution authority",
-        "verified runtime conformance"
-      ]
-    },
-    {
-      "id": "wellmanifest/webpage",
-      "owns": [
-        "whole-site webpage contract",
-        "UX and accessibility audit rules"
-      ],
-      "excludes": [
-        "execution authority",
-        "verified runtime conformance"
-      ]
-    },
-    {
-      "id": "wellmanifest/usermanual",
-      "owns": [
-        "CQRS user manual contract",
-        "manual-to-runtime drift validation"
-      ],
-      "excludes": [
-        "execution authority",
-        "verified runtime conformance"
+        "embedded semantic versioning",
+        "heterogeneous fleet release manifest",
+        "dual-build CI/CD",
+        "hardware safety contracts",
+        "A/B dual-bank OTA lifecycle"
       ]
     }
   ]
