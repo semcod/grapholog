@@ -631,22 +631,12 @@ def sync_github(state_path, *, direction='both', execute=False, backend_factory=
                             snapshot = backend.get_ticket(str(remote))
                             # GitHub intentionally does not expose Planfile dedupe labels.
                             # Preserve local identity and gate labels on inbound projection.
+                            # Keep GitHub's raw open/closed state so planfile maps state_reason itself.
                             protected = {v for v in ticket.labels if v.startswith(('dedupe:grapholog:', 'grapholog:', 'waiting:grapholog-')) or v == 'grapholog'}
-                            status_val = getattr(snapshot, 'status', None) or (snapshot.get('status') if isinstance(snapshot, dict) else None)
-                            target_status = status_val
-                            if status_val == 'closed':
-                                meta = getattr(snapshot, 'metadata', None) or (snapshot.get('metadata') if isinstance(snapshot, dict) else {}) or {}
-                                target_status = 'canceled' if meta.get('state_reason') == 'not_planned' else 'done'
                             if isinstance(snapshot, dict):
-                                d = {**snapshot, 'labels': sorted(set(snapshot.get('labels', [])) | protected)}
-                                if target_status != status_val:
-                                    d['status'] = target_status
-                                snapshot = d
+                                snapshot = {**snapshot, 'labels': sorted(set(snapshot.get('labels', [])) | protected)}
                             else:
-                                up = {'labels': sorted(set(snapshot.labels) | protected)}
-                                if target_status != status_val:
-                                    up['status'] = target_status
-                                snapshot = snapshot.model_copy(update=up)
+                                snapshot = snapshot.model_copy(update={'labels': sorted(set(snapshot.labels) | protected)})
                             snapshots.append(snapshot)
                     if snapshots:
                         sync_from_external(_ScopedInbound(backend, snapshots), pf.store, False, 'github',
