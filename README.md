@@ -652,6 +652,11 @@ wiadomości protokołu. Schematy, gramatyki i `grapholog.proto` znajdują się t
 w katalogu `contracts/` paczki.
 
 
+## Dokumentacja i katalog błędów
+
+- Indeks dokumentacji: [docs/README.md](docs/README.md)
+- Katalog błędów i wyjątków: [errors/README.md](errors/README.md)
+
 ## License
 
 Licensed under Apache-2.0.
