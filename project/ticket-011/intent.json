@@ -1,0 +1,81 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-011",
+  "summary": "Configure pytest testpaths and dev extra for offline verification",
+  "workstream": "integration",
+  "classification": {
+    "kind": "BUG",
+    "priority": "P1",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-011/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "pyproject.toml",
+    "uv.lock"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "4a3dd810d210096f986cb081036dc2704b5cbc86",
+    "architecture": {
+      "components": [
+        {
+          "name": "packaging-and-test-lock",
+          "paths": [
+            "pyproject.toml",
+            "uv.lock"
+          ]
+        }
+      ],
+      "dataChanges": [
+        {
+          "component": "packaging-and-test-lock",
+          "description": "Locked wheel hashes for pytest dev extra and planfile 0.1.132",
+          "kind": "component-local-state"
+        }
+      ],
+      "decision": "Keep bare pytest scoped to tests/, declare dev extra pytest>=8.0,<9 for offline OneDev verification, and align planfile>=0.1.131 with ticket-008 (PR #11).",
+      "interfaceChanges": [],
+      "responsibilityChanges": false,
+      "rollback": "Revert PR commit to restore prior pyproject.toml and uv.lock pins.",
+      "status": "accepted",
+      "ui": {
+        "evidence": [],
+        "impact": "none",
+        "states": []
+      }
+    },
+    "budgets": {
+      "maxAffectedComponents": 1,
+      "maxImplementationFiles": 2,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "complexity": "S",
+    "estimatedMinutes": 30,
+    "nonGoals": [
+      "Do not alter grapholog runtime behavior or source modules",
+      "Do not add unrelated runtime dependencies"
+    ],
+    "outcome": "Offline locked pytest environment installs cleanly and passes all tests in tests/.",
+    "runtimeDependencies": [],
+    "targetBranch": "main",
+    "validation": [
+      {
+        "commands": [
+          "pytest -q -p no:cacheprovider -o addopts=",
+          "./project/governance-check.sh"
+        ],
+        "criterion": "AC-01",
+        "evidence": "89 passed, 33 skipped in locked Python 3.13 venv with planfile==0.1.132 and pytest==8.4.2"
+      }
+    ]
+  }
+}
