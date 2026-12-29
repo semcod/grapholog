@@ -1,0 +1,261 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "semcod-grapholog",
+  "version": "1.0.0",
+  "repository": "https://github.com/semcod/grapholog",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "compute_token_digest",
+      "uri": "proc://semcod-grapholog/compute-token-digest/v1",
+      "description": "Compute the canonical SHA-256 hex digest of a sequence of string tokens.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/grapholog/model.py:digest",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tokens"
+        ],
+        "properties": {
+          "tokens": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    {
+      "id": "compute_shingles",
+      "uri": "proc://semcod-grapholog/compute-shingles/v1",
+      "description": "Compute sorted unique v1 16-hex-char shingle hashes over a token list.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/grapholog/model.py:shingles",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tokens"
+        ],
+        "properties": {
+          "tokens": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{16}$"
+        }
+      }
+    },
+    {
+      "id": "detect_language",
+      "uri": "proc://semcod-grapholog/detect-language/v1",
+      "description": "Classify a source file language from its path extension and optional shebang line.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/grapholog/scan.py:language_of",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "raw"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "raw": {
+            "type": "string"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "string",
+        "enum": [
+          "python",
+          "javascript",
+          "typescript",
+          "tsx",
+          "php",
+          "bash",
+          "other"
+        ]
+      }
+    },
+    {
+      "id": "evaluate_skip_reason",
+      "uri": "proc://semcod-grapholog/evaluate-skip-reason/v1",
+      "description": "Evaluate whether a path is excluded by the versioned logic selection policy.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/grapholog/selection.py:skip_reason",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "directory"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "directory": {
+            "type": "boolean"
+          },
+          "executable": {
+            "type": "boolean"
+          }
+        }
+      },
+      "outputSchema": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "generated-or-tool-directory",
+              "generated-or-minified",
+              "unsupported-language",
+              "non-code"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    {
+      "id": "compile_gbnf_grammar",
+      "uri": "proc://semcod-grapholog/compile-gbnf-grammar/v1",
+      "description": "Compile a closed JSON Schema subset into canonical-order GBNF grammar text.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/grapholog/contracts.py:gbnf",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "definition"
+        ],
+        "properties": {
+          "definition": {
+            "type": "object"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    {
+      "id": "read_selection_policy",
+      "uri": "proc://semcod-grapholog/read-selection-policy/v1",
+      "description": "Return the versioned logic-v2 file selection policy document shared with the Rust scanner.",
+      "effects": [
+        "read"
+      ],
+      "runtimeRef": "src/grapholog/selection.py:policy",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "name",
+          "source_extensions",
+          "unsupported_extensions",
+          "context_names",
+          "prune_directories",
+          "generated_globs",
+          "notes"
+        ],
+        "properties": {
+          "schema": {
+            "type": "string",
+            "const": "grapholog.filter-policy.v1"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_extensions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "unsupported_extensions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "context_names": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "prune_directories": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "generated_globs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  ]
+}
